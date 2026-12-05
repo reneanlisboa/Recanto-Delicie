@@ -586,7 +586,7 @@
         let registros = carregarJSON('pedidos_clientes_v2', []);
         let catalogo = carregarJSON('catalogo_produtos_v1', []);
         let clientesCadastrados = carregarJSON('clientes_cadastrados_v1', []);
-        const WEBHOOK_PADRAO = 'https://script.google.com/macros/s/AKfycbxfnN9yOR6GmxCxOZu-kjNWpGB7VktjiHK8T8e8AOl2KmLgQiAuP96cJ6CspcoxM9w/exec';
+        const WEBHOOK_PADRAO = 'https://script.google.com/macros/s/AKfycbxICtxXNSEsj6HD0YvkAUfimgJPyZM5d4WPhanhC864HXe8pzFJSe_mR7qmVyb4wW9e/exec';
         let webhookUrl = WEBHOOK_PADRAO;
         try {
             const salvo = (localStorage.getItem('sheets_webhook_url') || '').trim();
