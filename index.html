@@ -747,9 +747,49 @@
 
         const formatarDataISOparaBR = (isoStr) => {
             if (!isoStr) return '';
-            const partes = String(isoStr).split('-');
-            if (partes.length !== 3) return isoStr;
-            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            const str = String(isoStr).trim();
+
+            // Se vier em formato ISO com ou sem hora (ex: "2026-12-05" ou "2026-12-05T03:00:00.000Z")
+            const matchISO = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (matchISO) {
+                return `${matchISO[3]}/${matchISO[2]}/${matchISO[1]}`;
+            }
+
+            // Se já vier com barras (ex: "5/12/2026" ou "05/12/2026")
+            const apenasData = str.split(',')[0].trim().split(' ')[0];
+            const partes = apenasData.split('/');
+            if (partes.length === 3) {
+                const dia = partes[0].padStart(2, '0');
+                const mes = partes[1].padStart(2, '0');
+                const ano = partes[2];
+                return `${dia}/${mes}/${ano}`;
+            }
+
+            // Fallback para instâncias/strings de Date válidas
+            const dataObj = new Date(str);
+            if (!Number.isNaN(dataObj.getTime())) {
+                const dia = String(dataObj.getUTCDate()).padStart(2, '0');
+                const mes = String(dataObj.getUTCMonth() + 1).padStart(2, '0');
+                const ano = dataObj.getUTCFullYear();
+                return `${dia}/${mes}/${ano}`;
+            }
+
+            return str;
+        };
+
+        const normalizarDataISO = (valorData) => {
+            if (!valorData) return '';
+            const str = String(valorData).trim();
+            const matchISO = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (matchISO) {
+                return `${matchISO[1]}-${matchISO[2]}-${matchISO[3]}`;
+            }
+            const apenasData = str.split(',')[0].trim().split(' ')[0];
+            const partes = apenasData.split('/');
+            if (partes.length === 3 && partes[2].length === 4) {
+                return `${partes[2]}-${partes[1].padStart(2, '0')}-${partes[0].padStart(2, '0')}`;
+            }
+            return '';
         };
 
         const ESTILOS_PLATAFORMA = {
@@ -1514,7 +1554,11 @@
             const aplicarDadosPlanilha = (dados) => {
                 if (!dados || dados.status !== 'ok') return false;
                 if (Array.isArray(dados.registros)) {
-                    registros = filtrarPedidosValidos(dados.registros);
+                    registros = filtrarPedidosValidos(dados.registros).map(r => {
+                        const dataISO = normalizarDataISO(r.dataISO || r.data);
+                        const dataBR = formatarDataISOparaBR(r.data || dataISO);
+                        return { ...r, dataISO, data: dataBR };
+                    });
                     salvarJSON('pedidos_clientes_v2', registros);
                 }
                 if (Array.isArray(dados.catalogo)) {
@@ -1522,7 +1566,10 @@
                     salvarJSON('catalogo_produtos_v1', catalogo);
                 }
                 if (Array.isArray(dados.clientes)) {
-                    clientesCadastrados = filtrarClientesValidos(dados.clientes);
+                    clientesCadastrados = filtrarClientesValidos(dados.clientes).map(c => ({
+                        ...c,
+                        nascimento: normalizarDataISO(c.nascimento) || c.nascimento
+                    }));
                     salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
                 }
                 atualizarSugestoes();
@@ -2418,9 +2465,10 @@
                 const qtd = Number(r.quantidade) || 0;
                 const precoUnit = Number(r.precoUnit) || 0;
                 const subtotal = Number(r.subtotal ?? (qtd * precoUnit)) || 0;
+                const dataBonita = formatarDataISOparaBR(r.data || r.dataISO);
                 return `
                     <tr>
-                        <td>${escaparHTML(r.data)}</td>
+                        <td style="mso-number-format:'\\@';">${escaparHTML(dataBonita)}</td>
                         <td>${escaparHTML(r.cliente)}</td>
                         <td>${escaparHTML(r.plataforma || 'Próprio')}</td>
                         <td>${escaparHTML(r.produto)}</td>
