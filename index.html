@@ -672,6 +672,45 @@
         let registros = carregarJSON('pedidos_clientes_v2', []);
         let catalogo = carregarJSON('catalogo_produtos_v1', []);
         let clientesCadastrados = carregarJSON('clientes_cadastrados_v1', []);
+
+        const ehCabecalhoOuVazio = (texto, palavrasCabecalho = []) => {
+            const limpo = String(texto || '').trim().toLowerCase();
+            if (!limpo) return true;
+            return palavrasCabecalho.includes(limpo);
+        };
+
+        const ehIdValido = (id) => {
+            const num = Number(id);
+            return Number.isFinite(num) && num > 100000;
+        };
+
+        const filtrarPedidosValidos = (lista) => (Array.isArray(lista) ? lista : []).filter(r =>
+            ehIdValido(r?.id) &&
+            !ehCabecalhoOuVazio(r?.cliente, ['cliente', 'nome', 'nome do cliente', 'name', 'registro de pedidos']) &&
+            !ehCabecalhoOuVazio(r?.produto, ['produto', 'item', 'product'])
+        );
+
+        const filtrarCatalogoValido = (lista) => (Array.isArray(lista) ? lista : []).filter(p =>
+            ehIdValido(p?.id) &&
+            !ehCabecalhoOuVazio(p?.nome, ['nome', 'produto', 'nome do produto', 'item', 'catalogo', 'catálogo'])
+        );
+
+        const filtrarClientesValidos = (lista) => (Array.isArray(lista) ? lista : []).filter(c =>
+            ehIdValido(c?.id) &&
+            !ehCabecalhoOuVazio(c?.nome, ['nome', 'cliente', 'nome completo', 'nome do cliente', 'registro de clientes']) &&
+            (String(c?.telefone || '').trim() !== '' || String(c?.nascimento || '').trim() !== '')
+        );
+
+        const limparRegistrosInvalidos = () => {
+            registros = filtrarPedidosValidos(registros);
+            catalogo = filtrarCatalogoValido(catalogo);
+            clientesCadastrados = filtrarClientesValidos(clientesCadastrados);
+            salvarJSON('pedidos_clientes_v2', registros);
+            salvarJSON('catalogo_produtos_v1', catalogo);
+            salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
+        };
+
+        limparRegistrosInvalidos();
         const WEBHOOK_PADRAO = 'https://script.google.com/macros/s/AKfycbxICtxXNSEsj6HD0YvkAUfimgJPyZM5d4WPhanhC864HXe8pzFJSe_mR7qmVyb4wW9e/exec';
         let webhookUrl = WEBHOOK_PADRAO;
         try {
@@ -1475,15 +1514,15 @@
             const aplicarDadosPlanilha = (dados) => {
                 if (!dados || dados.status !== 'ok') return false;
                 if (Array.isArray(dados.registros)) {
-                    registros = dados.registros;
+                    registros = filtrarPedidosValidos(dados.registros);
                     salvarJSON('pedidos_clientes_v2', registros);
                 }
                 if (Array.isArray(dados.catalogo)) {
-                    catalogo = dados.catalogo;
+                    catalogo = filtrarCatalogoValido(dados.catalogo);
                     salvarJSON('catalogo_produtos_v1', catalogo);
                 }
                 if (Array.isArray(dados.clientes)) {
-                    clientesCadastrados = dados.clientes;
+                    clientesCadastrados = filtrarClientesValidos(dados.clientes);
                     salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
                 }
                 atualizarSugestoes();
