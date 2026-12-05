@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controle de Produtos e Clientes - Recanto Deliciê</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
+        function responderJSON(obj) {
+            const cb = (typeof e !== 'undefined' && e && e.parameter && e.parameter.callback)
+                ? String(e.parameter.callback).replace(/[^a-zA-Z0-9_$.]/g, '')
+                : '';
+            if (cb) {
+                return ContentService
+                    .createTextOutput(`${cb}(${JSON.stringify(obj)});`)
+                    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+            }
+            return ContentService
+                .createTextOutput(JSON.stringify(obj))
+                .setMimeType(ContentService.MimeType.JSON);
+        }
                 }
             }
         }
@@ -1438,7 +1439,7 @@
                 const timer = setTimeout(() => {
                     limpar();
                     resolve(false);
-                }, 8000);
+                }, 10000);
 
                 window[nomeCallback] = (dados) => {
                     limpar();
@@ -1450,7 +1451,7 @@
                     resolve(false);
                 };
 
-                script.src = `${webhookUrl}${separador}callback=${nomeCallback}&t=${Date.now()}`;
+                script.src = `${webhookUrl}${separador}callback=${encodeURIComponent(nomeCallback)}&t=${Date.now()}`;
                 document.body.appendChild(script);
             });
 
