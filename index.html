@@ -1,23 +1,114 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-        function responderJSON(obj) {
-            const cb = (typeof e !== 'undefined' && e && e.parameter && e.parameter.callback)
-                ? String(e.parameter.callback).replace(/[^a-zA-Z0-9_$.]/g, '')
-                : '';
-            if (cb) {
-                return ContentService
-                    .createTextOutput(`${cb}(${JSON.stringify(obj)});`)
-                    .setMimeType(ContentService.MimeType.JAVASCRIPT);
-            }
-            return ContentService
-                .createTextOutput(JSON.stringify(obj))
-                .setMimeType(ContentService.MimeType.JSON);
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Produtos e Clientes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        }
+                    }
                 }
-            }
+            };
         }
     </script>
+    <style>
+        /* Fallback visual caso o Tailwind CDN não carregue no celular */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        svg { max-width: 100%; height: auto; }
+        header svg.h-12, header svg.h-14, header svg.sm\:h-14 { max-height: 52px; width: auto; }
+        button svg, .w-3\.5, .w-4, .w-5, .w-6, .w-11, .w-12 {
+            max-width: 24px !important;
+            max-height: 24px !important;
+        }
+        .fixed.inset-0 {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.55);
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .fixed.inset-0.hidden { display: none !important; }
+        .fixed.inset-0.flex {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+        .fixed.inset-0 > div {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 640px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+        #toast.translate-y-20.opacity-0 { display: none; }
+        #toast.translate-y-0.opacity-100 {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            left: 16px;
+            z-index: 60;
+            display: flex;
+            justify-content: center;
+        }
+        #toastContent {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        header { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 16px; }
+        main { max-width: 1120px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+        section, .bg-white { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
+        button, input, select {
+            font-family: inherit;
+            font-size: 14px;
+            border-radius: 10px;
+        }
+        input, select {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            background: #f8fafc;
+            color: #0f172a;
+            width: 100%;
+        }
+        button { cursor: pointer; padding: 8px 12px; font-weight: 600; }
+        .grid { display: grid; gap: 12px; }
+        .grid-cols-1, .grid-cols-12 { grid-template-columns: 1fr; }
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .sm\:col-span-2 { grid-column: span 2 / span 2; }
+            .sm\:col-span-3 { grid-column: span 3 / span 3; }
+            .sm\:col-span-4 { grid-column: span 4 / span 4; }
+            .sm\:col-span-5 { grid-column: span 5 / span 5; }
+            .sm\:col-span-6 { grid-column: span 6 / span 6; }
+            .sm\:col-span-7 { grid-column: span 7 / span 7; }
+        }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -191,7 +282,6 @@
                 </div>
 
                 <form id="formRegistro" onsubmit="salvarPedido(event)" class="space-y-4">
-                    <!-- Cliente, Plataforma e Data -->
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                         <div class="sm:col-span-5">
                             <label for="inputCliente" class="block text-sm font-medium text-slate-700 mb-1">Nome do Cliente *</label>
@@ -220,7 +310,6 @@
                         </div>
                     </div>
 
-                    <!-- Lista Dinâmica de Produtos -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="block text-sm font-medium text-slate-700">Produtos e Quantidades *</label>
@@ -232,8 +321,7 @@
                             </button>
                         </div>
 
-                        <div id="containerProdutos" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
-                        </div>
+                        <div id="containerProdutos" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
                         <datalist id="listaProdutos"></datalist>
 
                         <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-100 px-3.5 py-2 rounded-xl text-xs">
@@ -242,7 +330,6 @@
                         </div>
                     </div>
 
-                    <!-- Observação opcional e Status de Pagamento -->
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                         <div class="sm:col-span-7">
                             <label for="inputObs" class="block text-sm font-medium text-slate-700 mb-1">Observação (Opcional)</label>
@@ -418,8 +505,7 @@
                     class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-pink-500 outline-none">
             </div>
 
-            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="listaClientesCadastradosContainer">
-            </div>
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="listaClientesCadastradosContainer"></div>
         </div>
     </div>
 
@@ -521,8 +607,7 @@
                 </div>
             </form>
 
-            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="listaCatalogoContainer">
-            </div>
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="listaCatalogoContainer"></div>
         </div>
     </div>
 
@@ -698,9 +783,6 @@
             }, 3000);
         }
 
-        // ==========================================
-        // CADASTRO DE CLIENTES E ANIVERSARIANTES
-        // ==========================================
         function abrirModalClientes() {
             limparFormCliente();
             renderizarListaClientes();
@@ -898,8 +980,8 @@
             const container = document.getElementById('bannerAniversariantes');
             if (!container) return;
 
-            const hojeISO = obterDataHojeISO(); // YYYY-MM-DD
-            const mesDiaHoje = hojeISO.slice(5); // MM-DD
+            const hojeISO = obterDataHojeISO();
+            const mesDiaHoje = hojeISO.slice(5);
 
             const aniversariantes = clientesCadastrados.filter(c => {
                 if (!c.nascimento || c.nascimento.length < 10) return false;
@@ -936,9 +1018,6 @@
             `;
         }
 
-        // ==========================================
-        // MODAIS DE PEDIDO E EXCLUSÃO
-        // ==========================================
         function abrirModalSucessoPedido(mensagem = 'O pedido foi registrado com sucesso!') {
             const modal = document.getElementById('modalSucessoPedido');
             const msgEl = document.getElementById('msgSucessoPedido');
@@ -1037,9 +1116,6 @@
             }
         });
 
-        // ==========================================
-        // CATÁLOGO DE PRODUTOS E PREÇOS
-        // ==========================================
         function obterPrecoCatalogo(nomeProduto, plataforma) {
             const termo = (nomeProduto || '').trim().toLowerCase();
             if (!termo) return null;
@@ -1221,9 +1297,6 @@
             }).join('');
         }
 
-        // ==========================================
-        // FORMULÁRIO DE PEDIDO
-        // ==========================================
         function adicionarLinhaProduto(produtoInicial = '', qtdInicial = 1, precoInicial = '') {
             const container = document.getElementById('containerProdutos');
             if (!container) return;
@@ -1315,9 +1388,6 @@
             if (elTotal) elTotal.textContent = formatarMoeda(total);
         }
 
-        // ==========================================
-        // SINCRONIZAÇÃO COM GOOGLE SHEETS
-        // ==========================================
         async function enviarPayloadParaSheets(urlDestino, payloadObj) {
             if (!urlDestino) return false;
             const jsonStr = JSON.stringify(payloadObj);
@@ -1566,9 +1636,6 @@
             );
         }
 
-        // ==========================================
-        // FILTROS E VISUALIZAÇÕES
-        // ==========================================
         function atualizarEstiloBotoesPeriodo(ativo) {
             const mapa = {
                 dia: ['btnResumoDia', 'btnPeriodoDia'],
@@ -2124,7 +2191,6 @@
                 return;
             }
 
-            // Visão padrão: agrupado por cliente
             const grupos = {};
             filtrados.forEach(r => {
                 const chave = (r.cliente || 'Cliente não informado').trim();
