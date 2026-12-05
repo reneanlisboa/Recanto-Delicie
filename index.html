@@ -1401,6 +1401,59 @@
             const icone = document.getElementById('iconeSyncTopo');
             if (icone) icone.classList.add('animate-spin');
 
+            const aplicarDadosPlanilha = (dados) => {
+                if (!dados || dados.status !== 'ok') return false;
+                if (Array.isArray(dados.registros)) {
+                    registros = dados.registros;
+                    salvarJSON('pedidos_clientes_v2', registros);
+                }
+                if (Array.isArray(dados.catalogo)) {
+                    catalogo = dados.catalogo;
+                    salvarJSON('catalogo_produtos_v1', catalogo);
+                }
+                if (Array.isArray(dados.clientes)) {
+                    clientesCadastrados = dados.clientes;
+                    salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
+                }
+                atualizarSugestoes();
+                renderizarAniversariantesDoDia();
+                renderizar();
+                if (mostrarAviso) {
+                    mostrarToast(`Sincronizado! ${registros.length} pedidos, ${catalogo.length} produtos e ${clientesCadastrados.length} clientes.`, '🔄');
+                }
+                return true;
+            };
+
+            const buscarViaJSONP = () => new Promise((resolve) => {
+                const nomeCallback = `__sheetsCallback_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+                const script = document.createElement('script');
+                const separador = webhookUrl.includes('?') ? '&' : '?';
+
+                const limpar = () => {
+                    clearTimeout(timer);
+                    try { delete window[nomeCallback]; } catch (e) { window[nomeCallback] = undefined; }
+                    if (script && script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                const timer = setTimeout(() => {
+                    limpar();
+                    resolve(false);
+                }, 8000);
+
+                window[nomeCallback] = (dados) => {
+                    limpar();
+                    resolve(aplicarDadosPlanilha(dados));
+                };
+
+                script.onerror = () => {
+                    limpar();
+                    resolve(false);
+                };
+
+                script.src = `${webhookUrl}${separador}callback=${nomeCallback}&t=${Date.now()}`;
+                document.body.appendChild(script);
+            });
+
             try {
                 const separador = webhookUrl.includes('?') ? '&' : '?';
                 const resp = await fetch(`${webhookUrl}${separador}t=${Date.now()}`, {
@@ -1412,31 +1465,15 @@
                 const dados = JSON.parse(texto);
 
                 if (dados && dados.status === 'ok') {
-                    if (Array.isArray(dados.registros)) {
-                        registros = dados.registros;
-                        salvarJSON('pedidos_clientes_v2', registros);
-                    }
-                    if (Array.isArray(dados.catalogo)) {
-                        catalogo = dados.catalogo;
-                        salvarJSON('catalogo_produtos_v1', catalogo);
-                    }
-                    if (Array.isArray(dados.clientes)) {
-                        clientesCadastrados = dados.clientes;
-                        salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
-                    }
-                    atualizarSugestoes();
-                    renderizarAniversariantesDoDia();
-                    renderizar();
-                    if (mostrarAviso) {
-                        mostrarToast(`Sincronizado! ${registros.length} pedidos, ${catalogo.length} produtos e ${clientesCadastrados.length} clientes.`, '🔄');
-                    }
+                    aplicarDadosPlanilha(dados);
                 } else if (mostrarAviso) {
                     mostrarToast(`Erro da planilha: ${dados?.mensagem || 'resposta inválida'}`, '⚠️');
                 }
             } catch (err) {
-                console.warn('Não foi possível ler os registros da planilha:', err);
-                if (mostrarAviso) {
-                    mostrarToast('Não foi possível ler a planilha. Verifique se implantou a nova versão no Apps Script.', '⚠️');
+                console.warn('Fetch direto bloqueado ou falhou, tentando JSONP:', err);
+                const okJsonp = await buscarViaJSONP();
+                if (!okJsonp && mostrarAviso) {
+                    mostrarToast('Não foi possível ler a planilha. Confira se "Quem pode acessar" está em "Qualquer pessoa".', '⚠️');
                 }
             } finally {
                 sincronizandoAgora = false;
