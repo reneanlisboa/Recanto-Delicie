@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -58,24 +58,13 @@
             max-width: 640px;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
         }
-        #telaLogin.hidden { display: none !important; }
-        #telaLogin {
-            position: fixed;
-            inset: 0;
-            z-index: 70;
-            background: linear-gradient(135deg, #fdf2f8 0%, #f8fafc 50%, #eef2ff 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
         #toast.translate-y-20.opacity-0 { display: none; }
         #toast.translate-y-0.opacity-100 {
             position: fixed;
             bottom: 16px;
             right: 16px;
             left: 16px;
-            z-index: 80;
+            z-index: 60;
             display: flex;
             justify-content: center;
         }
@@ -122,73 +111,6 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Tela de Login Segura -->
-    <div id="telaLogin" role="dialog" aria-modal="true" aria-labelledby="tituloLogin">
-        <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-xl space-y-6">
-            <div class="text-center space-y-2">
-                <div class="flex justify-center">
-                    <svg class="h-14 w-auto block" viewBox="0 0 360 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Recanto Deliciê">
-                        <path d="M44 26C25 26 16 36 16 48C16 58 24 64 33 62C38 61 40 56 37 52C34 48 28 50 28 54" stroke="#7c3f26" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M52 38V72" stroke="#7c3f26" stroke-width="7.5" stroke-linecap="round"/>
-                        <path d="M44 26C69 26 91 37 105 56" stroke="#7c3f26" stroke-width="6.5" stroke-linecap="round"/>
-                        <path d="M52 72C29 72 16 83 16 96C16 108 29 116 52 116C82 116 105 99 109 74" stroke="#7c3f26" stroke-width="6.5" stroke-linecap="round"/>
-                        <path d="M56 88C56 96 48 101 40 99C33 97 31 89 36 84C42 78 54 81 58 89" stroke="#7c3f26" stroke-width="5.5" stroke-linecap="round"/>
-                        <path d="M84 68L118 44L118 68H84Z" fill="#f79bb9"/>
-                        <path d="M118 44C127 50 132 58 134 68H118V44Z" fill="#7c3f26"/>
-                        <path d="M144 58V35C144 29 150 25 157 25C165 25 170 30 170 37C170 44 164 48 156 48L172 65" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="152" cy="40" r="5.5" stroke="#f7b519" stroke-width="3.6"/>
-                        <path d="M198 37H181V58H198M181 47.5H195" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M227 40.5C224.5 37.5 220.5 36.5 216.5 36.5C209.5 36.5 205 41.2 205 47.5C205 53.8 209.5 58.5 216.5 58.5C220.5 58.5 224.5 57.3 227 54.5" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round"/>
-                        <path d="M234 58L243.5 36.5L253 58M237.5 51H249.5" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M261 58V36.5L280 58V36.5" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M287 36.5H307M297 36.5V58" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round"/>
-                        <circle cx="325" cy="47.5" r="11" stroke="#f7b519" stroke-width="4.2"/>
-                        <path d="M144 76H154C162 76 167 81 167 89C167 97 162 102 154 102H144V76Z" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M195 76H177V102H195M177 89H191" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M204 76V102H221" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M230 76V102" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round"/>
-                        <path d="M260 80.5C257.5 77.2 253.5 76 249.2 76C242 76 237.2 81.2 237.2 89C237.2 96.8 242 102 249.2 102C253.5 102 257.5 100.6 260 97.5" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round"/>
-                        <path d="M269 76V102" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round"/>
-                        <path d="M298 76H279V102H298M279 89H294" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M283.5 70L288.5 65L293.5 70" stroke="#7c3f26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <h2 id="tituloLogin" class="text-lg font-bold text-slate-900">Acesso Restrito</h2>
-                <p class="text-xs text-slate-500">Entre com seu usuário e senha para acessar o sistema e sincronizar com a planilha</p>
-            </div>
-
-            <form onsubmit="realizarLogin(event)" class="space-y-4">
-                <div>
-                    <label for="loginUsuario" class="block text-xs font-semibold text-slate-700 mb-1">Usuário</label>
-                    <input type="text" id="loginUsuario" required autocomplete="username" placeholder="Digite seu usuário"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-                <div>
-                    <label for="loginSenha" class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
-                    <input type="password" id="loginSenha" required autocomplete="current-password" placeholder="••••••••"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-
-                <p id="erroLoginMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
-
-                <button type="submit" id="btnEntrarLogin"
-                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                    <span>Entrar no Sistema</span>
-                </button>
-            </form>
-
-            <p class="text-[11px] text-center text-slate-400">
-                🔒 Autenticação validada diretamente no servidor Google Apps Script
-            </p>
-        </div>
-    </div>
-
-    <!-- Container Protegido da Aplicação -->
-    <div id="appProtegido" class="hidden flex-1 flex-col">
 
     <!-- Cabeçalho -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
@@ -247,12 +169,6 @@
                     </svg>
                     <span>Produtos e Preços</span>
                 </button>
-                <button type="button" onclick="abrirModalUsuarios()" class="p-2.5 text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl transition-colors flex items-center gap-1.5 text-sm font-semibold" title="Gerenciar usuários e senhas">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
-                    </svg>
-                    <span>Usuários</span>
-                </button>
                 <button type="button" onclick="abrirModalConfig()" class="p-2.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-colors flex items-center gap-1.5 text-sm font-medium" title="Conectar ao Google Sheets">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
@@ -266,18 +182,20 @@
                     </svg>
                     <span class="hidden sm:inline">Baixar Planilha</span>
                 </button>
-                <button type="button" onclick="sairDoSistema()" class="p-2.5 text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors flex items-center gap-1.5 text-sm font-semibold" title="Bloquear e sair do sistema">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                    </svg>
-                    <span class="hidden sm:inline">Sair</span>
-                </button>
             </div>
         </div>
     </header>
 
     <!-- Conteúdo Principal -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Notificação (Toast) -->
+        <div id="toast" class="fixed bottom-4 right-4 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+            <div id="toastContent" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+                <span id="toastIcon">✅</span>
+                <span id="toastMsg">Operação realizada!</span>
+            </div>
+        </div>
 
         <!-- Banner de Aniversariantes do Dia -->
         <div id="bannerAniversariantes"></div>
@@ -533,16 +451,6 @@
         </div>
     </main>
 
-    </div> <!-- Fim de #appProtegido -->
-
-    <!-- Notificação (Toast) -->
-    <div id="toast" class="fixed bottom-4 right-4 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
-        <div id="toastContent" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
-            <span id="toastIcon">✅</span>
-            <span id="toastMsg">Operação realizada!</span>
-        </div>
-    </div>
-
     <!-- Modal de Cadastro de Clientes -->
     <div id="modalClientes" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-5 max-h-[90vh] flex flex-col">
@@ -598,67 +506,6 @@
             </div>
 
             <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="listaClientesCadastradosContainer"></div>
-        </div>
-    </div>
-
-    <!-- Modal de Gerenciamento de Usuários e Senhas -->
-    <div id="modalUsuarios" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-5 max-h-[90vh] flex flex-col">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900">Gerenciar Usuários e Senhas</h3>
-                    <p class="text-xs text-slate-500">Cadastre novos usuários, altere senhas ou remova acessos (salvo com hash SHA-256 na aba Usuarios)</p>
-                </div>
-                <button type="button" onclick="fecharModalUsuarios()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-100">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <form id="formUsuarioSistema" onsubmit="salvarUsuarioSistema(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                <input type="hidden" id="usuEditId" value="">
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <div class="sm:col-span-4">
-                        <label for="usuLogin" class="block text-xs font-semibold text-slate-700 mb-1">Usuário (Login) *</label>
-                        <input type="text" id="usuLogin" required placeholder="Ex: maria"
-                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                    </div>
-                    <div class="sm:col-span-5">
-                        <label for="usuNome" class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
-                        <input type="text" id="usuNome" required placeholder="Ex: Maria Oliveira"
-                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                    </div>
-                    <div class="sm:col-span-3">
-                        <label for="usuPerfil" class="block text-xs font-semibold text-slate-700 mb-1">Perfil *</label>
-                        <select id="usuPerfil" class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none">
-                            <option value="Admin">Admin</option>
-                            <option value="Operador">Operador</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-8">
-                        <label id="labelUsuSenha" for="usuSenha" class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
-                        <input type="password" id="usuSenha" placeholder="Digite a senha (mín. 4 caracteres)"
-                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                    </div>
-                    <div class="sm:col-span-4 flex items-end pb-1">
-                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
-                            <input type="checkbox" id="usuAtivo" checked class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500">
-                            <span>Usuário ativo</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" id="btnCancelarEdicaoUsu" onclick="limparFormUsuario()" class="hidden px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl">
-                        Cancelar Edição
-                    </button>
-                    <button type="submit" id="btnSalvarUsu" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-sm transition-all">
-                        + Salvar Usuário
-                    </button>
-                </div>
-            </form>
-
-            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="listaUsuariosSistemaContainer"></div>
         </div>
     </div>
 
@@ -777,7 +624,7 @@
             </div>
 
             <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
-                <p>Sua planilha já está pré-conectada para sincronizar <strong>Pedidos</strong>, <strong>Produtos</strong> e <strong>Clientes</strong> automaticamente entre celular e computador (com validação de login e token):</p>
+                <p>Sua planilha já está pré-conectada para sincronizar <strong>Pedidos</strong>, <strong>Produtos</strong> e <strong>Clientes</strong> automaticamente entre celular e computador:</p>
 
                 <div class="pt-1">
                     <label class="block text-xs font-semibold text-slate-700 mb-1">URL do Google Apps Script (/exec)</label>
@@ -825,10 +672,8 @@
         let registros = carregarJSON('pedidos_clientes_v2', []);
         let catalogo = carregarJSON('catalogo_produtos_v1', []);
         let clientesCadastrados = carregarJSON('clientes_cadastrados_v1', []);
-        let usuariosSistema = carregarJSON('usuarios_sistema_cache_v1', []);
-        let usuarioLogadoAtual = '';
 
-        const ehCabecalhoOuVazio = (texto, palavrasCabecalho) => {
+        const ehCabecalhoOuVazio = (texto, palavrasCabecalho = []) => {
             const limpo = String(texto || '').trim().toLowerCase();
             if (!limpo) return true;
             return palavrasCabecalho.includes(limpo);
@@ -866,8 +711,7 @@
         };
 
         limparRegistrosInvalidos();
-
-        const WEBHOOK_PADRAO = 'https://script.google.com/macros/s/AKfycbxICtxXNSEsj6HD0YvkAUfimgJPyZM5d4WPhanhC864HXe8pzFJSe_mR7qmVyb4wW9e/exec'; 
+        const WEBHOOK_PADRAO = 'https://script.google.com/macros/s/AKfycbxICtxXNSEsj6HD0YvkAUfimgJPyZM5d4WPhanhC864HXe8pzFJSe_mR7qmVyb4wW9e/exec';
         let webhookUrl = WEBHOOK_PADRAO;
         try {
             const salvo = (localStorage.getItem('sheets_webhook_url') || '').trim();
@@ -875,190 +719,10 @@
         } catch (err) {
             webhookUrl = WEBHOOK_PADRAO;
         }
-
-        const CHAVE_SESSAO = 'recanto_auth_session_v1';
-        const DURACAO_SESSAO_MS = 12 * 60 * 60 * 1000; // 12 horas
-        let authToken = '';
         let visaoAtual = 'agrupado';
         let contadorLinhasProduto = 0;
         let idRegistroParaExcluir = null;
         let sincronizandoAgora = false;
-
-        function obterSessaoSalva() {
-            try {
-                const raw = sessionStorage.getItem(CHAVE_SESSAO) || localStorage.getItem(CHAVE_SESSAO);
-                if (!raw) return null;
-                const sessao = JSON.parse(raw);
-                if (!sessao || !sessao.token || !sessao.expiraEm) return null;
-                if (Date.now() > Number(sessao.expiraEm)) {
-                    limparSessaoSalva();
-                    return null;
-                }
-                return sessao;
-            } catch (err) {
-                return null;
-            }
-        }
-
-        function salvarSessao(token, usuario) {
-            const dados = {
-                token,
-                usuario,
-                expiraEm: Date.now() + DURACAO_SESSAO_MS
-            };
-            authToken = token;
-            usuarioLogadoAtual = usuario || '';
-            try {
-                sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify(dados));
-                localStorage.setItem(CHAVE_SESSAO, JSON.stringify(dados));
-            } catch (err) {
-                console.warn('Falha ao salvar sessão:', err);
-            }
-        }
-
-        function limparSessaoSalva() {
-            authToken = '';
-            usuarioLogadoAtual = '';
-            try {
-                sessionStorage.removeItem(CHAVE_SESSAO);
-                localStorage.removeItem(CHAVE_SESSAO);
-            } catch (err) {}
-        }
-
-        function mostrarTelaLogin(mensagemErro = '') {
-            const telaLogin = document.getElementById('telaLogin');
-            const appProtegido = document.getElementById('appProtegido');
-            const erroEl = document.getElementById('erroLoginMsg');
-            if (appProtegido) {
-                appProtegido.classList.add('hidden');
-                appProtegido.classList.remove('flex');
-            }
-            if (telaLogin) {
-                telaLogin.classList.remove('hidden');
-            }
-            if (erroEl) {
-                if (mensagemErro) {
-                    erroEl.textContent = mensagemErro;
-                    erroEl.classList.remove('hidden');
-                } else {
-                    erroEl.textContent = '';
-                    erroEl.classList.add('hidden');
-                }
-            }
-        }
-
-        function liberarAcessoApp() {
-            const telaLogin = document.getElementById('telaLogin');
-            const appProtegido = document.getElementById('appProtegido');
-            if (telaLogin) telaLogin.classList.add('hidden');
-            if (appProtegido) {
-                appProtegido.classList.remove('hidden');
-                appProtegido.classList.add('flex');
-            }
-            inicializarTelaPedidos();
-        }
-
-        function sairDoSistema() {
-            limparSessaoSalva();
-            const senhaInput = document.getElementById('loginSenha');
-            if (senhaInput) senhaInput.value = '';
-            mostrarTelaLogin('');
-            mostrarToast('Sessão encerrada com segurança.', '🔒');
-        }
-
-        function chamarAppsScriptJSONP(paramsObj, timeoutMs = 12000) {
-            return new Promise((resolve) => {
-                if (!webhookUrl) {
-                    resolve({ status: 'erro', mensagem: 'URL do Google Apps Script não configurada.' });
-                    return;
-                }
-                const nomeCallback = `__appsScriptCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
-                const script = document.createElement('script');
-                const separador = webhookUrl.includes('?') ? '&' : '?';
-
-                const limpar = () => {
-                    clearTimeout(timer);
-                    try { delete window[nomeCallback]; } catch (e) { window[nomeCallback] = undefined; }
-                    if (script && script.parentNode) script.parentNode.removeChild(script);
-                };
-
-                const timer = setTimeout(() => {
-                    limpar();
-                    resolve({ status: 'erro', mensagem: 'Tempo limite esgotado ao conectar com o servidor.' });
-                }, timeoutMs);
-
-                window[nomeCallback] = (dados) => {
-                    limpar();
-                    resolve(dados || { status: 'erro', mensagem: 'Resposta vazia do servidor.' });
-                };
-
-                script.onerror = () => {
-                    limpar();
-                    resolve({ status: 'erro', mensagem: 'Falha de rede ao consultar o Apps Script.' });
-                };
-
-                const query = new URLSearchParams({
-                    ...paramsObj,
-                    callback: nomeCallback,
-                    t: String(Date.now())
-                });
-
-                script.src = `${webhookUrl}${separador}${query.toString()}`;
-                document.body.appendChild(script);
-            });
-        }
-
-        async function realizarLogin(e) {
-            e.preventDefault();
-            const usuario = (document.getElementById('loginUsuario')?.value || '').trim();
-            const senha = document.getElementById('loginSenha')?.value || '';
-            const btn = document.getElementById('btnEntrarLogin');
-            const erroEl = document.getElementById('erroLoginMsg');
-
-            if (!usuario || !senha) return;
-
-            if (erroEl) {
-                erroEl.textContent = '';
-                erroEl.classList.add('hidden');
-            }
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<span>Verificando credenciais...</span>';
-            }
-
-            try {
-                const resp = await chamarAppsScriptJSONP({
-                    acao: 'login',
-                    usuario,
-                    senha
-                });
-
-                if (resp && resp.status === 'ok' && resp.token) {
-                    salvarSessao(resp.token, usuario);
-                    if (document.getElementById('loginSenha')) {
-                        document.getElementById('loginSenha').value = '';
-                    }
-                    liberarAcessoApp();
-                    mostrarToast(`Bem-vindo(a), ${usuario}!`, '🔓');
-                } else {
-                    const msg = resp?.mensagem || 'Usuário ou senha inválidos.';
-                    if (erroEl) {
-                        erroEl.textContent = msg;
-                        erroEl.classList.remove('hidden');
-                    }
-                }
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = `
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                        <span>Entrar no Sistema</span>
-                    `;
-                }
-            }
-        }
 
         const formatarMoeda = (valor) => {
             return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -1085,11 +749,13 @@
             if (!isoStr) return '';
             const str = String(isoStr).trim();
 
+            // Se vier em formato ISO com ou sem hora (ex: "2026-12-05" ou "2026-12-05T03:00:00.000Z")
             const matchISO = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
             if (matchISO) {
                 return `${matchISO[3]}/${matchISO[2]}/${matchISO[1]}`;
             }
 
+            // Se já vier com barras (ex: "5/12/2026" ou "05/12/2026")
             const apenasData = str.split(',')[0].trim().split(' ')[0];
             const partes = apenasData.split('/');
             if (partes.length === 3) {
@@ -1099,6 +765,7 @@
                 return `${dia}/${mes}/${ano}`;
             }
 
+            // Fallback para instâncias/strings de Date válidas
             const dataObj = new Date(str);
             if (!Number.isNaN(dataObj.getTime())) {
                 const dia = String(dataObj.getUTCDate()).padStart(2, '0');
@@ -1195,7 +862,6 @@
             }, 3000);
         }
 
-        // Gerenciamento de Clientes Cadastrados
         function abrirModalClientes() {
             limparFormCliente();
             renderizarListaClientes();
@@ -1211,6 +877,7 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             atualizarSugestoes();
+            renderizarAniversariantesDoDia();
         }
 
         function limparFormCliente() {
@@ -1231,7 +898,7 @@
             const nascimento = document.getElementById('cliNascimento').value;
 
             if (!nome || !telefone || !nascimento) {
-                mostrarToast('Preencha nome, telefone e data de nascimento.', '⚠️');
+                mostrarToast('Preencha Nome, Telefone e Data de Nascimento.', '⚠️');
                 return;
             }
 
@@ -1246,7 +913,7 @@
                     }
                     return c;
                 });
-                mostrarToast('Cliente atualizado!', '✅');
+                mostrarToast('Cadastro do cliente atualizado!', '✅');
             } else {
                 const existente = clientesCadastrados.find(c => c.nome.toLowerCase() === nome.toLowerCase());
                 if (existente) {
@@ -1255,7 +922,7 @@
                     existente.endereco = endereco;
                     existente.nascimento = nascimento;
                     clienteSalvo = existente;
-                    mostrarToast('Dados do cliente atualizados!', '✅');
+                    mostrarToast('Cliente já cadastrado: dados atualizados!', '✅');
                 } else {
                     clienteSalvo = { id: Date.now(), nome, telefone, endereco, nascimento };
                     clientesCadastrados.push(clienteSalvo);
@@ -1266,9 +933,9 @@
             salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
             limparFormCliente();
             renderizarListaClientes();
-            renderizarAniversariantesDoDia();
             atualizarSugestoes();
-            renderizar();
+            renderizarAniversariantesDoDia();
+            aoDigitarClientePedido();
 
             if (webhookUrl && clienteSalvo) {
                 await enviarPayloadParaSheets(webhookUrl, {
@@ -1281,12 +948,11 @@
         function editarClienteCadastro(id) {
             const c = clientesCadastrados.find(item => String(item.id) === String(id));
             if (!c) return;
-
             document.getElementById('cliEditId').value = c.id;
             document.getElementById('cliNome').value = c.nome || '';
             document.getElementById('cliTelefone').value = c.telefone || '';
             document.getElementById('cliEndereco').value = c.endereco || '';
-            document.getElementById('cliNascimento').value = normalizarDataISO(c.nascimento) || '';
+            document.getElementById('cliNascimento').value = c.nascimento || '';
             document.getElementById('btnSalvarCli').textContent = 'Salvar Alterações';
             document.getElementById('btnCancelarEdicaoCli').classList.remove('hidden');
         }
@@ -1295,10 +961,9 @@
             clientesCadastrados = clientesCadastrados.filter(c => String(c.id) !== String(id));
             salvarJSON('clientes_cadastrados_v1', clientesCadastrados);
             renderizarListaClientes();
-            renderizarAniversariantesDoDia();
             atualizarSugestoes();
-            renderizar();
-            mostrarToast('Cliente removido.', '🗑️');
+            renderizarAniversariantesDoDia();
+            mostrarToast('Cliente removido do cadastro.', '🗑️');
 
             if (webhookUrl) {
                 await enviarPayloadParaSheets(webhookUrl, {
@@ -1312,21 +977,16 @@
             const container = document.getElementById('listaClientesCadastradosContainer');
             if (!container) return;
 
-            const termo = (document.getElementById('buscaClienteModal')?.value || '').trim().toLowerCase();
-            const lista = clientesCadastrados.filter(c => {
-                if (!termo) return true;
-                return (
-                    (c.nome || '').toLowerCase().includes(termo) ||
-                    (c.telefone || '').toLowerCase().includes(termo) ||
-                    (c.endereco || '').toLowerCase().includes(termo)
-                );
-            });
+            const busca = (document.getElementById('buscaClienteModal')?.value || '').trim().toLowerCase();
+            const lista = clientesCadastrados
+                .filter(c => !busca || c.nome.toLowerCase().includes(busca) || (c.telefone || '').toLowerCase().includes(busca))
+                .sort((a, b) => a.nome.localeCompare(b.nome));
 
             if (lista.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-8 text-slate-400 border border-dashed border-slate-200 rounded-2xl">
-                        <p class="text-sm font-medium text-slate-500">Nenhum cliente encontrado</p>
-                        <p class="text-xs mt-1">Cadastre clientes no formulário acima.</p>
+                        <p class="text-sm font-medium text-slate-500">Nenhum cliente cadastrado ainda</p>
+                        <p class="text-xs mt-1">Cadastre acima para preencher automaticamente no pedido e ver aniversariantes.</p>
                     </div>
                 `;
                 return;
@@ -1335,234 +995,22 @@
             container.innerHTML = lista.map(c => {
                 const nascBR = formatarDataISOparaBR(c.nascimento);
                 return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 bg-white border border-slate-200 rounded-xl hover:border-pink-300 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 bg-white border border-slate-200 rounded-xl hover:border-pink-200 transition-colors">
                         <div class="space-y-1">
-                            <p class="text-sm font-bold text-slate-900">${escaparHTML(c.nome)}</p>
-                            <div class="flex flex-wrap gap-2 text-xs text-slate-600">
-                                <span>📱 ${escaparHTML(c.telefone)}</span>
-                                ${c.endereco ? `<span>· 📍 ${escaparHTML(c.endereco)}</span>` : ''}
-                                <span>· 🎂 ${escaparHTML(nascBR)}</span>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <p class="text-sm font-bold text-slate-900">${escaparHTML(c.nome)}</p>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-pink-50 text-pink-700 border border-pink-200">🎂 ${escaparHTML(nascBR)}</span>
                             </div>
+                            <p class="text-xs text-slate-600">📱 ${escaparHTML(c.telefone)}${c.endereco ? ` · 📍 ${escaparHTML(c.endereco)}` : ''}</p>
                         </div>
                         <div class="flex items-center gap-1.5 self-end sm:self-center">
-                            <button type="button" onclick="usarClienteNoPedido(${c.id})" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">Usar no Pedido</button>
-                            <button type="button" onclick="editarClienteCadastro(${c.id})" class="px-2.5 py-1.5 text-xs font-semibold text-pink-700 bg-pink-50 hover:bg-pink-100 rounded-lg transition-colors">Editar</button>
+                            <button type="button" onclick="usarClienteNoPedido(${c.id})" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">Selecionar</button>
+                            <button type="button" onclick="editarClienteCadastro(${c.id})" class="px-2.5 py-1.5 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">Editar</button>
                             <button type="button" onclick="excluirClienteCadastro(${c.id})" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" title="Excluir cliente">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                 </svg>
                             </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Gerenciamento de Usuários e Senhas pelo app
-        function abrirModalUsuarios() {
-            limparFormUsuario();
-            renderizarListaUsuarios();
-            const modal = document.getElementById('modalUsuarios');
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            carregarUsuariosDaPlanilha(false);
-        }
-
-        function fecharModalUsuarios() {
-            const modal = document.getElementById('modalUsuarios');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function limparFormUsuario() {
-            document.getElementById('usuEditId').value = '';
-            const loginEl = document.getElementById('usuLogin');
-            if (loginEl) {
-                loginEl.value = '';
-                loginEl.readOnly = false;
-                loginEl.classList.remove('bg-slate-100');
-                loginEl.classList.add('bg-white');
-            }
-            document.getElementById('usuNome').value = '';
-            document.getElementById('usuPerfil').value = 'Admin';
-            document.getElementById('usuSenha').value = '';
-            document.getElementById('usuSenha').required = true;
-            document.getElementById('labelUsuSenha').textContent = 'Senha *';
-            document.getElementById('usuAtivo').checked = true;
-            document.getElementById('btnSalvarUsu').textContent = '+ Salvar Usuário';
-            document.getElementById('btnCancelarEdicaoUsu').classList.add('hidden');
-        }
-
-        function editarUsuarioSistema(loginUsuario) {
-            const u = usuariosSistema.find(item => item.usuario.toLowerCase() === String(loginUsuario || '').toLowerCase());
-            if (!u) return;
-
-            document.getElementById('usuEditId').value = u.id || Date.now();
-            const loginEl = document.getElementById('usuLogin');
-            if (loginEl) {
-                loginEl.value = u.usuario;
-                loginEl.readOnly = true;
-                loginEl.classList.remove('bg-white');
-                loginEl.classList.add('bg-slate-100');
-            }
-            document.getElementById('usuNome').value = u.nome || u.usuario;
-            document.getElementById('usuPerfil').value = u.perfil || 'Operador';
-            document.getElementById('usuSenha').value = '';
-            document.getElementById('usuSenha').required = false;
-            document.getElementById('labelUsuSenha').textContent = 'Nova Senha (deixe em branco para manter a atual)';
-            document.getElementById('usuAtivo').checked = u.ativo !== false;
-            document.getElementById('btnSalvarUsu').textContent = 'Salvar Alterações';
-            document.getElementById('btnCancelarEdicaoUsu').classList.remove('hidden');
-        }
-
-        async function carregarUsuariosDaPlanilha(mostrarToastErro = false) {
-            if (!authToken || !webhookUrl) return;
-            const resp = await chamarAppsScriptJSONP({
-                acao: 'listar_usuarios',
-                token: authToken
-            });
-            if (resp && resp.status === 'ok' && Array.isArray(resp.usuarios)) {
-                usuariosSistema = resp.usuarios;
-                salvarJSON('usuarios_sistema_cache_v1', usuariosSistema);
-                renderizarListaUsuarios();
-            } else if (resp && resp.status === 'nao_autorizado') {
-                limparSessaoSalva();
-                fecharModalUsuarios();
-                mostrarTelaLogin('Sua sessão expirou. Faça login novamente.');
-            } else if (mostrarToastErro) {
-                mostrarToast(resp?.mensagem || 'Não foi possível carregar usuários.', '⚠️');
-            }
-        }
-
-        async function salvarUsuarioSistema(e) {
-            e.preventDefault();
-            const editId = document.getElementById('usuEditId')?.value || '';
-            const usuario = (document.getElementById('usuLogin')?.value || '').trim();
-            const nome = (document.getElementById('usuNome')?.value || '').trim();
-            const perfil = document.getElementById('usuPerfil')?.value || 'Operador';
-            const senha = document.getElementById('usuSenha')?.value || '';
-            const ativo = Boolean(document.getElementById('usuAtivo')?.checked);
-
-            if (!usuario || !nome) {
-                mostrarToast('Preencha o usuário e o nome completo.', '⚠️');
-                return;
-            }
-            if (!editId && !senha) {
-                mostrarToast('Informe uma senha para o novo usuário.', '⚠️');
-                return;
-            }
-            if (senha && senha.length < 4) {
-                mostrarToast('A senha deve ter pelo menos 4 caracteres.', '⚠️');
-                return;
-            }
-
-            const btn = document.getElementById('btnSalvarUsu');
-            if (btn) btn.disabled = true;
-
-            try {
-                const usuarioObj = {
-                    id: editId ? Number(editId) : Date.now(),
-                    usuario,
-                    nome,
-                    perfil,
-                    senha,
-                    ativo
-                };
-
-                await enviarPayloadParaSheets(webhookUrl, {
-                    acao: 'salvar_usuario',
-                    usuarioObj
-                });
-
-                const existenteIdx = usuariosSistema.findIndex(x => x.usuario.toLowerCase() === usuario.toLowerCase());
-                const resumoItem = {
-                    id: usuarioObj.id,
-                    usuario,
-                    nome,
-                    perfil,
-                    ativo,
-                    criadoEm: new Date().toLocaleDateString('pt-BR')
-                };
-                if (existenteIdx >= 0) {
-                    usuariosSistema[existenteIdx] = { ...usuariosSistema[existenteIdx], ...resumoItem };
-                } else {
-                    usuariosSistema.push(resumoItem);
-                }
-                salvarJSON('usuarios_sistema_cache_v1', usuariosSistema);
-
-                limparFormUsuario();
-                renderizarListaUsuarios();
-                mostrarToast('Usuário e senha salvos na planilha!', '🔐');
-
-                setTimeout(() => carregarUsuariosDaPlanilha(false), 1200);
-            } finally {
-                if (btn) btn.disabled = false;
-            }
-        }
-
-        async function excluirUsuarioSistema(loginUsuario) {
-            const alvo = String(loginUsuario || '').trim();
-            if (!alvo) return;
-
-            if (usuarioLogadoAtual && alvo.toLowerCase() === usuarioLogadoAtual.toLowerCase()) {
-                mostrarToast('Você não pode excluir o usuário conectado agora.', '⚠️');
-                return;
-            }
-
-            await enviarPayloadParaSheets(webhookUrl, {
-                acao: 'excluir_usuario',
-                usuario: alvo
-            });
-
-            usuariosSistema = usuariosSistema.filter(u => u.usuario.toLowerCase() !== alvo.toLowerCase());
-            salvarJSON('usuarios_sistema_cache_v1', usuariosSistema);
-            renderizarListaUsuarios();
-            mostrarToast(`Usuário "${alvo}" removido.`, '🗑️');
-
-            setTimeout(() => carregarUsuariosDaPlanilha(false), 1200);
-        }
-
-        function renderizarListaUsuarios() {
-            const container = document.getElementById('listaUsuariosSistemaContainer');
-            if (!container) return;
-
-            if (!Array.isArray(usuariosSistema) || usuariosSistema.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-8 text-slate-400 border border-dashed border-slate-200 rounded-2xl">
-                        <p class="text-sm font-medium text-slate-500">Nenhum usuário listado na aba Usuarios ainda</p>
-                        <p class="text-xs mt-1">Cadastre seu usuário acima para salvar na planilha com segurança.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = usuariosSistema.map(u => {
-                const isAtivo = u.ativo !== false;
-                const isAtual = usuarioLogadoAtual && u.usuario.toLowerCase() === usuarioLogadoAtual.toLowerCase();
-                const userJs = JSON.stringify(u.usuario);
-
-                return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 bg-white border border-slate-200 rounded-xl hover:border-amber-300 transition-colors">
-                        <div class="space-y-1">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <p class="text-sm font-bold text-slate-900">${escaparHTML(u.nome || u.usuario)}</p>
-                                <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">@${escaparHTML(u.usuario)}</span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">${escaparHTML(u.perfil || 'Operador')}</span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${isAtivo ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isAtivo ? '✅ Ativo' : '⛔ Inativo'}</span>
-                                ${isAtual ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">Você</span>' : ''}
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 self-end sm:self-center">
-                            <button type="button" onclick='editarUsuarioSistema(${userJs})' class="px-2.5 py-1.5 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors">Editar / Senha</button>
-                            ${!isAtual ? `
-                                <button type="button" onclick='excluirUsuarioSistema(${userJs})' class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" title="Excluir usuário">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                    </svg>
-                                </button>
-                            ` : ''}
                         </div>
                     </div>
                 `;
@@ -2021,8 +1469,7 @@
 
         async function enviarPayloadParaSheets(urlDestino, payloadObj) {
             if (!urlDestino) return false;
-            const payloadComToken = { ...payloadObj, token: authToken };
-            const jsonStr = JSON.stringify(payloadComToken);
+            const jsonStr = JSON.stringify(payloadObj);
 
             try {
                 await fetch(urlDestino, {
@@ -2099,19 +1546,13 @@
         }
 
         async function sincronizarDaPlanilha(mostrarAviso = false) {
-            if (!webhookUrl || sincronizandoAgora || !authToken) return;
+            if (!webhookUrl || sincronizandoAgora) return;
             sincronizandoAgora = true;
             const icone = document.getElementById('iconeSyncTopo');
             if (icone) icone.classList.add('animate-spin');
 
             const aplicarDadosPlanilha = (dados) => {
-                if (!dados) return false;
-                if (dados.status === 'nao_autorizado') {
-                    limparSessaoSalva();
-                    mostrarTelaLogin('Sua sessão expirou. Faça login novamente.');
-                    return false;
-                }
-                if (dados.status !== 'ok') return false;
+                if (!dados || dados.status !== 'ok') return false;
                 if (Array.isArray(dados.registros)) {
                     registros = filtrarPedidosValidos(dados.registros).map(r => {
                         const dataISO = normalizarDataISO(r.dataISO || r.data);
@@ -2166,13 +1607,13 @@
                     resolve(false);
                 };
 
-                script.src = `${webhookUrl}${separador}token=${encodeURIComponent(authToken)}&callback=${encodeURIComponent(nomeCallback)}&t=${Date.now()}`;
+                script.src = `${webhookUrl}${separador}callback=${encodeURIComponent(nomeCallback)}&t=${Date.now()}`;
                 document.body.appendChild(script);
             });
 
             try {
                 const separador = webhookUrl.includes('?') ? '&' : '?';
-                const resp = await fetch(`${webhookUrl}${separador}token=${encodeURIComponent(authToken)}&t=${Date.now()}`, {
+                const resp = await fetch(`${webhookUrl}${separador}t=${Date.now()}`, {
                     method: 'GET',
                     redirect: 'follow',
                     cache: 'no-store'
@@ -2180,7 +1621,7 @@
                 const texto = await resp.text();
                 const dados = JSON.parse(texto);
 
-                if (dados && (dados.status === 'ok' || dados.status === 'nao_autorizado')) {
+                if (dados && dados.status === 'ok') {
                     aplicarDadosPlanilha(dados);
                 } else if (mostrarAviso) {
                     mostrarToast(`Erro da planilha: ${dados?.mensagem || 'resposta inválida'}`, '⚠️');
@@ -3109,7 +2550,6 @@
             await sincronizarDaPlanilha(true);
         }
 
-        let telaInicializada = false;
         function inicializarTelaPedidos() {
             const elData = document.getElementById('inputDataPedido');
             if (elData && !elData.value) {
@@ -3123,44 +2563,27 @@
             atualizarSugestoes();
             renderizarAniversariantesDoDia();
             renderizar();
-            if (webhookUrl && authToken) {
+            if (webhookUrl) {
                 sincronizarDaPlanilha(false);
             }
 
-            if (!telaInicializada) {
-                telaInicializada = true;
-                setInterval(() => {
-                    if (!document.hidden && webhookUrl && authToken) {
-                        sincronizarDaPlanilha(false);
-                    }
-                }, 15000);
+            setInterval(() => {
+                if (!document.hidden && webhookUrl) {
+                    sincronizarDaPlanilha(false);
+                }
+            }, 15000);
 
-                document.addEventListener('visibilitychange', () => {
-                    if (!document.hidden && webhookUrl && authToken) {
-                        sincronizarDaPlanilha(false);
-                    }
-                });
-            }
-        }
-
-        function iniciarAutenticacao() {
-            const sessao = obterSessaoSalva();
-            if (sessao && sessao.token) {
-                authToken = sessao.token;
-                usuarioLogadoAtual = sessao.usuario || '';
-                liberarAcessoApp();
-            } else {
-                mostrarTelaLogin('');
-                setTimeout(() => {
-                    document.getElementById('loginUsuario')?.focus();
-                }, 50);
-            }
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && webhookUrl) {
+                    sincronizarDaPlanilha(false);
+                }
+            });
         }
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', iniciarAutenticacao);
+            document.addEventListener('DOMContentLoaded', inicializarTelaPedidos);
         } else {
-            iniciarAutenticacao();
+            inicializarTelaPedidos();
         }
     </script>
 </body>
