@@ -58,13 +58,27 @@
             max-width: 640px;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
         }
+        #telaLogin {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
+            padding: 16px;
+            overflow-y: auto;
+        }
+        #telaLogin.hidden { display: none !important; }
+        #telaLogin.flex {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
         #toast.translate-y-20.opacity-0 { display: none; }
         #toast.translate-y-0.opacity-100 {
             position: fixed;
             bottom: 16px;
             right: 16px;
             left: 16px;
-            z-index: 60;
+            z-index: 100;
             display: flex;
             justify-content: center;
         }
@@ -112,6 +126,40 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
+    <!-- Tela de Login -->
+    <div id="telaLogin" class="flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto text-xl font-bold">
+                    🔐
+                </div>
+                <h2 class="text-xl font-bold text-slate-900">Acesso ao Sistema</h2>
+                <p class="text-xs text-slate-500">Entre com seu usuário e senha para acessar pedidos, catálogo e clientes</p>
+            </div>
+
+            <form id="formLogin" onsubmit="realizarLogin(event)" class="space-y-4">
+                <div>
+                    <label for="loginUsuario" class="block text-xs font-semibold text-slate-700 mb-1">Usuário</label>
+                    <input type="text" id="loginUsuario" required autocomplete="username" placeholder="Digite seu usuário"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <div>
+                    <label for="loginSenha" class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
+                    <input type="password" id="loginSenha" required autocomplete="current-password" placeholder="Digite sua senha"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <div id="loginErroMsg" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></div>
+
+                <button type="submit" id="btnEntrarLogin"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+                    <span>Entrar</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Cabeçalho -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -147,7 +195,7 @@
                 </a>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-bold text-slate-900 leading-tight truncate">Controle de Pedidos</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block truncate">Registro de produtos, clientes e vendas sincronizado</p>
+                    <p id="subtituloUsuario" class="text-xs text-slate-500 hidden sm:block truncate">Registro de produtos, clientes e vendas sincronizado</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -181,6 +229,9 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
                     <span class="hidden sm:inline">Baixar Planilha</span>
+                </button>
+                <button type="button" onclick="fazerLogout()" class="p-2.5 text-slate-600 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 rounded-xl transition-colors flex items-center gap-1.5 text-xs font-semibold" title="Sair da sessão">
+                    <span>Sair</span>
                 </button>
             </div>
         </div>
@@ -651,6 +702,9 @@
     </div>
 
     <script>
+        const CHAVE_SESSAO = 'recanto_sessao_12h_v1';
+        const DURACAO_SESSAO_MS = 12 * 60 * 60 * 1000;
+
         function carregarJSON(chave, padrao) {
             try {
                 const raw = localStorage.getItem(chave);
@@ -666,6 +720,184 @@
                 localStorage.setItem(chave, JSON.stringify(valor));
             } catch (err) {
                 console.warn('Falha ao salvar no localStorage:', chave, err);
+            }
+        }
+
+        function lerSessaoLocal() {
+            const sessao = carregarJSON(CHAVE_SESSAO, null);
+            if (!sessao || !sessao.token || !sessao.expiraEm) return null;
+            if (Date.now() >= Number(sessao.expiraEm)) {
+                localStorage.removeItem(CHAVE_SESSAO);
+                return null;
+            }
+            return sessao;
+        }
+
+        function salvarSessaoLocal(dadosSessao) {
+            const expiraEm = Number(dadosSessao.expiraEm) || (Date.now() + DURACAO_SESSAO_MS);
+            salvarJSON(CHAVE_SESSAO, {
+                token: String(dadosSessao.token || ''),
+                usuario: String(dadosSessao.usuario || ''),
+                nome: String(dadosSessao.nome || dadosSessao.usuario || ''),
+                expiraEm
+            });
+        }
+
+        function atualizarUIAutenticacao() {
+            const sessao = lerSessaoLocal();
+            const telaLogin = document.getElementById('telaLogin');
+            const subtitulo = document.getElementById('subtituloUsuario');
+
+            if (sessao) {
+                if (telaLogin) {
+                    telaLogin.classList.add('hidden');
+                    telaLogin.classList.remove('flex');
+                }
+                if (subtitulo) {
+                    subtitulo.textContent = `Logado como ${sessao.nome || sessao.usuario} · Sessão válida por 12h`;
+                }
+            } else {
+                if (telaLogin) {
+                    telaLogin.classList.remove('hidden');
+                    telaLogin.classList.add('flex');
+                }
+                if (subtitulo) {
+                    subtitulo.textContent = 'Registro de produtos, clientes e vendas sincronizado';
+                }
+            }
+        }
+
+        function exibirErroLogin(msg) {
+            const el = document.getElementById('loginErroMsg');
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.classList.remove('hidden');
+            } else {
+                el.textContent = '';
+                el.classList.add('hidden');
+            }
+        }
+
+        function fazerLogout() {
+            localStorage.removeItem(CHAVE_SESSAO);
+            atualizarUIAutenticacao();
+            mostrarToast('Sessão encerrada.', '🔒');
+        }
+
+        function consultarEndpointGET(paramsObj = {}) {
+            return new Promise((resolve) => {
+                if (!webhookUrl) {
+                    resolve(null);
+                    return;
+                }
+                const nomeCallback = `__authCallback_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+                const script = document.createElement('script');
+                const query = new URLSearchParams({
+                    ...paramsObj,
+                    callback: nomeCallback,
+                    t: String(Date.now())
+                });
+                const separador = webhookUrl.includes('?') ? '&' : '?';
+
+                const limpar = () => {
+                    clearTimeout(timer);
+                    try { delete window[nomeCallback]; } catch (e) { window[nomeCallback] = undefined; }
+                    if (script && script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                const timer = setTimeout(() => {
+                    limpar();
+                    resolve(null);
+                }, 10000);
+
+                window[nomeCallback] = (resposta) => {
+                    limpar();
+                    resolve(resposta || null);
+                };
+
+                script.onerror = () => {
+                    limpar();
+                    resolve(null);
+                };
+
+                script.src = `${webhookUrl}${separador}${query.toString()}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function realizarLogin(e) {
+            e.preventDefault();
+            exibirErroLogin('');
+
+            const usuario = (document.getElementById('loginUsuario')?.value || '').trim();
+            const senha = document.getElementById('loginSenha')?.value || '';
+            const btn = document.getElementById('btnEntrarLogin');
+
+            if (!usuario || !senha) {
+                exibirErroLogin('Preencha o usuário e a senha.');
+                return;
+            }
+
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Entrando...';
+            }
+
+            try {
+                const resposta = await consultarEndpointGET({
+                    acao: 'login',
+                    usuario,
+                    senha
+                });
+
+                if (resposta && resposta.status === 'ok' && resposta.token) {
+                    salvarSessaoLocal(resposta);
+                    document.getElementById('loginSenha').value = '';
+                    atualizarUIAutenticacao();
+                    mostrarToast(`Bem-vindo, ${resposta.nome || resposta.usuario}!`, '✅');
+                    await sincronizarDaPlanilha(false);
+                } else {
+                    exibirErroLogin(resposta?.mensagem || 'Usuário ou senha inválidos.');
+                }
+            } catch (err) {
+                console.error('Erro no login:', err);
+                exibirErroLogin('Falha ao conectar com o servidor de autenticação.');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Entrar';
+                }
+            }
+        }
+
+        async function verificarSessaoAoCarregar() {
+            const sessaoLocal = lerSessaoLocal();
+            if (!sessaoLocal) {
+                atualizarUIAutenticacao();
+                return;
+            }
+
+            atualizarUIAutenticacao();
+            const validacao = await consultarEndpointGET({
+                acao: 'validar_sessao',
+                token: sessaoLocal.token
+            });
+
+            if (validacao && validacao.status === 'ok' && validacao.valida) {
+                salvarSessaoLocal({
+                    ...sessaoLocal,
+                    nome: validacao.nome || sessaoLocal.nome,
+                    expiraEm: validacao.expiraEm || sessaoLocal.expiraEm
+                });
+                atualizarUIAutenticacao();
+                await sincronizarDaPlanilha(false);
+            } else if (validacao && validacao.codigo === 'SESSAO_EXPIRADA') {
+                localStorage.removeItem(CHAVE_SESSAO);
+                atualizarUIAutenticacao();
+            } else {
+                // Mantém sessão local dentro das 12h se houver oscilação temporária de rede
+                await sincronizarDaPlanilha(false);
             }
         }
 
@@ -749,13 +981,11 @@
             if (!isoStr) return '';
             const str = String(isoStr).trim();
 
-            // Se vier em formato ISO com ou sem hora (ex: "2026-12-05" ou "2026-12-05T03:00:00.000Z")
             const matchISO = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
             if (matchISO) {
                 return `${matchISO[3]}/${matchISO[2]}/${matchISO[1]}`;
             }
 
-            // Se já vier com barras (ex: "5/12/2026" ou "05/12/2026")
             const apenasData = str.split(',')[0].trim().split(' ')[0];
             const partes = apenasData.split('/');
             if (partes.length === 3) {
@@ -765,7 +995,6 @@
                 return `${dia}/${mes}/${ano}`;
             }
 
-            // Fallback para instâncias/strings de Date válidas
             const dataObj = new Date(str);
             if (!Number.isNaN(dataObj.getTime())) {
                 const dia = String(dataObj.getUTCDate()).padStart(2, '0');
@@ -1469,7 +1698,12 @@
 
         async function enviarPayloadParaSheets(urlDestino, payloadObj) {
             if (!urlDestino) return false;
-            const jsonStr = JSON.stringify(payloadObj);
+            const sessao = lerSessaoLocal();
+            const payloadComToken = {
+                ...payloadObj,
+                token: payloadObj.token || (sessao ? sessao.token : '')
+            };
+            const jsonStr = JSON.stringify(payloadComToken);
 
             try {
                 await fetch(urlDestino, {
@@ -2563,18 +2797,16 @@
             atualizarSugestoes();
             renderizarAniversariantesDoDia();
             renderizar();
-            if (webhookUrl) {
-                sincronizarDaPlanilha(false);
-            }
+            verificarSessaoAoCarregar();
 
             setInterval(() => {
-                if (!document.hidden && webhookUrl) {
+                if (!document.hidden && webhookUrl && lerSessaoLocal()) {
                     sincronizarDaPlanilha(false);
                 }
             }, 15000);
 
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && webhookUrl) {
+                if (!document.hidden && webhookUrl && lerSessaoLocal()) {
                     sincronizarDaPlanilha(false);
                 }
             });
