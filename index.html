@@ -32,6 +32,7 @@
         }
         svg { max-width: 100%; height: auto; }
         header svg.h-12, header svg.h-14, header svg.sm\:h-14 { max-height: 52px; width: auto; }
+        #telaLogin svg { max-width: 240px; max-height: 84px; width: auto; height: auto; }
         button svg, .w-3\.5, .w-4, .w-5, .w-6, .w-11, .w-12 {
             max-width: 24px !important;
             max-height: 24px !important;
@@ -130,8 +131,34 @@
     <div id="telaLogin" class="flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6">
             <div class="text-center space-y-2">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto text-xl font-bold">
-                    🔐
+                <div class="flex justify-center">
+                    <svg class="h-16 sm:h-20 w-auto block" viewBox="0 0 360 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Recanto Deliciê">
+                        <path d="M44 26C25 26 16 36 16 48C16 58 24 64 33 62C38 61 40 56 37 52C34 48 28 50 28 54" stroke="#7c3f26" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M52 38V72" stroke="#7c3f26" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M44 26C69 26 91 37 105 56" stroke="#7c3f26" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M52 72C29 72 16 83 16 96C16 108 29 116 52 116C82 116 105 99 109 74" stroke="#7c3f26" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M56 88C56 96 48 101 40 99C33 97 31 89 36 84C42 78 54 81 58 89" stroke="#7c3f26" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M84 68L118 44L118 68H84Z" fill="#f79bb9"/>
+                        <path d="M118 44C127 50 132 58 134 68H118V44Z" fill="#7c3f26"/>
+
+                        <path d="M144 58V35C144 29 150 25 157 25C165 25 170 30 170 37C170 44 164 48 156 48L172 65" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="152" cy="40" r="5.5" stroke="#f7b519" stroke-width="3.6"/>
+                        <path d="M198 37H181V58H198M181 47.5H195" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M227 40.5C224.5 37.5 220.5 36.5 216.5 36.5C209.5 36.5 205 41.2 205 47.5C205 53.8 209.5 58.5 216.5 58.5C220.5 58.5 224.5 57.3 227 54.5" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M234 58L243.5 36.5L253 58M237.5 51H249.5" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M261 58V36.5L280 58V36.5" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M287 36.5H307M297 36.5V58" stroke="#f7b519" stroke-width="4.2" stroke-linecap="round"/>
+                        <circle cx="325" cy="47.5" r="11" stroke="#f7b519" stroke-width="4.2"/>
+
+                        <path d="M144 76H154C162 76 167 81 167 89C167 97 162 102 154 102H144V76Z" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M195 76H177V102H195M177 89H191" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M204 76V102H221" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M230 76V102" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round"/>
+                        <path d="M260 80.5C257.5 77.2 253.5 76 249.2 76C242 76 237.2 81.2 237.2 89C237.2 96.8 242 102 249.2 102C253.5 102 257.5 100.6 260 97.5" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round"/>
+                        <path d="M269 76V102" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round"/>
+                        <path d="M298 76H279V102H298M279 89H294" stroke="#7c3f26" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M283.5 70L288.5 65L293.5 70" stroke="#7c3f26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
                 <h2 class="text-xl font-bold text-slate-900">Acesso ao Sistema</h2>
                 <p class="text-xs text-slate-500">Entre com seu usuário e senha para acessar pedidos, catálogo e clientes</p>
@@ -896,7 +923,6 @@
                 localStorage.removeItem(CHAVE_SESSAO);
                 atualizarUIAutenticacao();
             } else {
-                // Mantém sessão local dentro das 12h se houver oscilação temporária de rede
                 await sincronizarDaPlanilha(false);
             }
         }
